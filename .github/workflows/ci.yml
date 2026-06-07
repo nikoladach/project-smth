@@ -1,0 +1,78 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  shared:
+    name: shared (engine tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @app/shared typecheck
+      - run: pnpm --filter @app/shared test
+
+  api:
+    name: api (integration tests)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: dc
+          POSTGRES_PASSWORD: dc_dev_password
+          POSTGRES_DB: dietary_companion_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dc -d dietary_companion_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://dc:dc_dev_password@localhost:5432/dietary_companion_test
+      JWT_ACCESS_SECRET: this-is-a-long-test-secret-not-for-production-use-please
+      JWT_REFRESH_SECRET: this-is-another-long-test-secret-not-for-production-use-please
+      NODE_ENV: test
+      LOG_LEVEL: warn
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Apply migrations
+        run: pnpm --filter @app/api migrate up
+      - name: Typecheck
+        run: pnpm --filter @app/api typecheck
+      - name: Run tests
+        run: pnpm --filter @app/api test
+
+  mobile:
+    name: mobile (typecheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @app/mobile typecheck

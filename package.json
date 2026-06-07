@@ -1,0 +1,33 @@
+{
+  "name": "dietary-companion",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20.10.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "dev:api": "pnpm --filter @app/api dev",
+    "dev:mobile": "pnpm --filter @app/mobile start",
+    "db:migrate": "pnpm --filter @app/api migrate up",
+    "db:migrate:down": "pnpm --filter @app/api migrate down"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.2.0",
+    "typescript": "^5.4.0"
+  },
+  "pnpm": {
+    "neverBuiltDependencies": [
+      "react-native-screens",
+      "react-native-gesture-handler",
+      "react-native-reanimated"
+    ]
+  }
+}
