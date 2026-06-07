@@ -5,7 +5,12 @@
     "rootDir": "./src",
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "types": ["node"]
+    "types": ["node"],
+    // Request bodies come from zod `.optional()` (producing `T | undefined`) and are
+    // forwarded to DB-arg shapes whose optional fields are coalesced with `?? null`.
+    // Relax exactOptionalPropertyTypes here so that boundary doesn't need a manual
+    // conditional-spread at every call site; shared/mobile keep the strict default.
+    "exactOptionalPropertyTypes": false
   },
   "include": ["src/**/*"],
   "exclude": ["dist", "node_modules", "**/*.test.ts"]

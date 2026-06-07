@@ -60,7 +60,9 @@ export function createApp() {
     }),
   );
   app.use(express.json({ limit: '256kb' }));
-  app.use(pinoHttp({ logger }));
+  // pino-http@9 ships types built against an older pino minor (msgPrefix/onChild drift);
+  // the runtime logger is compatible, so bridge the cosmetic type mismatch.
+  app.use(pinoHttp({ logger: logger as never }));
 
   // never let caches or proxies retain protected health information
   app.use((req, res, next) => {

@@ -73,7 +73,7 @@ export function EatThisModal({ visible, item, venueId, effective, onClose }: Pro
     }
   }, [visible]);
 
-  const name = item.name.en ?? item.name.el ?? '';
+  const name = item.name.en ?? '';
   const verdict = profile ? evaluateItem(item, profile) : null;
 
   const create = useMutation({

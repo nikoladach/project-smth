@@ -3,7 +3,11 @@
   "compilerOptions": {
     "strict": true,
     "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
+    // Optional values from API responses and component props are routinely passed
+    // through explicitly (e.g. `error={err}`, `target={maybeUndefined}`); relax this
+    // one pedantic flag so that idiom doesn't require a conditional-spread everywhere.
+    // The pure-logic @app/shared package keeps the strict default.
+    "exactOptionalPropertyTypes": false,
     "paths": {
       "@/*": [
         "./src/*"

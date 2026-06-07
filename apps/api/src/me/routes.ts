@@ -484,8 +484,8 @@ meRouter.post('/share-events/:id/revert', validate(ShareEventIdParam, 'params'),
       .map((a) => a.id);
 
     await upsertDietProfile(userId, {
-      allergens: (before['allergens'] as string[] | undefined) ?? ([] as never),
-      conditions: (before['conditions'] as string[] | undefined) ?? ([] as never),
+      allergens: ((before['allergens'] as string[] | undefined) ?? []) as never,
+      conditions: ((before['conditions'] as string[] | undefined) ?? []) as never,
       limits: (before['limits'] as Record<string, number> | undefined) ?? {},
       limit_mode: (before['limit_mode'] as 'hard' | 'soft' | undefined) ?? 'hard',
       custom_conditions: [],

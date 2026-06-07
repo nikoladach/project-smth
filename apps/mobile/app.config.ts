@@ -1,6 +1,7 @@
 import type { ExpoConfig } from 'expo/config';
 
-const config: ExpoConfig = {
+// `newArchEnabled` is a valid Expo config key but is absent from this SDK's ExpoConfig types.
+const config: ExpoConfig & { newArchEnabled?: boolean } = {
   name: 'Dietary Companion',
   slug: 'dietary-companion',
   scheme: 'dietarycompanion',

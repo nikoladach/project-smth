@@ -51,6 +51,8 @@ jobs:
           node-version: 20
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Build shared (api resolves @app/shared from its dist)
+        run: pnpm --filter @app/shared build
       - name: Apply migrations
         run: pnpm --filter @app/api migrate up
       - name: Typecheck
@@ -69,4 +71,6 @@ jobs:
           node-version: 20
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Build shared (mobile resolves @app/shared from its dist)
+        run: pnpm --filter @app/shared build
       - run: pnpm --filter @app/mobile typecheck
